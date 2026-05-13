@@ -1,0 +1,78 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date:    16:58:36 11/07/2024 
+// Design Name: 
+// Module Name:    Stall 
+// Project Name: 
+// Target Devices: 
+// Tool versions: 
+// Description: 
+//
+// Dependencies: 
+//
+// Revision: 
+// Revision 0.01 - File Created
+// Additional Comments: 
+//
+//////////////////////////////////////////////////////////////////////////////////
+module Stall(
+	 input [31:0] D_instr,
+	 input [31:0] E_instr,
+	 input [31:0] M_instr,
+	 input [31:0] W_instr,
+	 input Start,
+	 input Busy,
+	 output stall
+    );
+	 
+	 wire [4:0] D_rs_addr, D_rt_addr;
+	 wire [4:0] E_wreg_addr, M_wreg_addr;
+	 
+	 wire [1:0] D_T_use_rs, D_T_use_rt;
+	 wire [1:0] E_T_new, M_T_new;
+	 
+	 wire E_WE, M_WE;
+	 
+	 wire D_mdu;
+	 
+	 wire D_eret, E_mtc0, M_mtc0;
+	 
+	 CTRL ctrl_stall_D(
+		.instr(D_instr),
+		.rs(D_rs_addr),
+		.rt(D_rt_addr),
+		.D_T_use_rt(D_T_use_rt),
+		.D_T_use_rs(D_T_use_rs),
+		.mdu(D_mdu),
+		.eret(D_eret)
+		);
+	 CTRL ctrl_stall_E(
+		.instr(E_instr),
+		.GRF_wreg(E_wreg_addr),
+		.E_T_new(E_T_new),
+		.RegWrite(E_WE),
+		.mtc0(E_mtc0),
+		.wd(E_wd)
+		);
+	 CTRL ctrl_stall_M(
+		.instr(M_instr),
+		.GRF_wreg(M_wreg_addr),
+		.M_T_new(M_T_new),
+		.RegWrite(M_WE),
+		.mtc0(M_mtc0),
+		.wd(M_wd)
+		);
+	 
+	 wire E_stall_rs = (D_rs_addr == E_wreg_addr) & (D_rs_addr !=0 ) & (D_T_use_rs < E_T_new) & E_WE;
+	 wire E_stall_rt = (D_rt_addr == E_wreg_addr) &(D_rt_addr !=0 ) & (D_T_use_rt < E_T_new) & E_WE;
+	 wire M_stall_rs = (D_rs_addr == M_wreg_addr) & (D_rs_addr !=0 ) & (D_T_use_rs < M_T_new) & M_WE;
+	 wire M_stall_rt = (D_rt_addr == M_wreg_addr) & (D_rt_addr !=0 ) & (D_T_use_rt < M_T_new) & M_WE;
+	 wire E_stall_mdu = (Start | Busy) & (D_mdu);
+	 wire D_stall_eret = (D_eret) & ((E_mtc0 && E_wreg_addr == 5'd14) | (M_mtc0 && M_wreg_addr == 5'd14)); 
+	 
+	 assign stall = E_stall_rs | E_stall_rt | M_stall_rs | M_stall_rt | E_stall_mdu | D_stall_eret;
+	 
+endmodule

@@ -1,0 +1,1 @@
+-intstyle "ise" -incremental -lib "unisims_ver" -lib "unimacro_ver" -lib "xilinxcorelib_ver" -lib "secureip" -o "E:/ComputerComposition/verilog/code/splitter_test_isim_beh.exe" -prj "E:/ComputerComposition/verilog/code/splitter_test_beh.prj" "work.splitter_test" "work.glbl" 

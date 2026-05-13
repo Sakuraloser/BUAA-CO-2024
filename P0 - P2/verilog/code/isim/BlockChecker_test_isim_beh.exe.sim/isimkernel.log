@@ -1,0 +1,28 @@
+Command line:
+   BlockChecker_test_isim_beh.exe
+     -simmode  gui
+     -simrunnum  0
+     -socket  53461
+
+Fri Oct 04 19:23:25 2024
+
+
+ Elaboration Time: 0 sec
+
+ Current Memory Usage: 5171.29 Meg
+
+ Total Signals          : 19
+ Total Nets             : 28
+ Total Signal Drivers   : 10
+ Total Blocks           : 3
+ Total Primitive Blocks : 2
+ Total Processes        : 15
+ Total Traceable Variables  : 33
+ Total Scalar Nets and Variables : 474
+
+ Total Simulation Time: 0.015625 sec
+
+ Current Memory Usage: 4856.71 Meg
+
+Fri Oct 04 19:29:02 2024
+

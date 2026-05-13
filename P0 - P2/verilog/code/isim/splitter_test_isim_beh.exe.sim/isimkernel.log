@@ -1,0 +1,28 @@
+Command line:
+   splitter_test_isim_beh.exe
+     -simmode  gui
+     -simrunnum  0
+     -socket  57583
+
+Sun Oct 13 21:19:57 2024
+
+
+ Elaboration Time: 0 sec
+
+ Current Memory Usage: 5171.25 Meg
+
+ Total Signals          : 22
+ Total Nets             : 77
+ Total Signal Drivers   : 10
+ Total Blocks           : 3
+ Total Primitive Blocks : 2
+ Total Processes        : 12
+ Total Traceable Variables  : 20
+ Total Scalar Nets and Variables : 197
+
+ Total Simulation Time: 0 sec
+
+ Current Memory Usage: 5171.25 Meg
+
+Sun Oct 13 21:20:06 2024
+
